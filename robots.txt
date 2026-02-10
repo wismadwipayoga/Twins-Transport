@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Cegah bot mengindeks folder aset internal atau sistem (opsional)
+Disallow: /config/
+Disallow: /private/
+
+# Berikan peta jalan ke Google
+Sitemap: https://twins-transport.com/sitemap.xml
