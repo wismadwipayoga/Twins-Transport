@@ -1,6 +1,6 @@
 <?php
-$wa_number = "6289685755103"; 
-$site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
+$wa_number = "6282146805382"; 
+$site_url = "https://twinstrans.com"; // Sesuaikan jika sudah ada domain
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -84,7 +84,7 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
     </div>
 </section>
 
-<section id="destinations" class="py-5">
+<section id="destinations" class="py-5 border-bottom">
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-5">
             <div>
@@ -175,11 +175,42 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
     </div>
 </section>
 
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h2 class="fw-800 mb-2">How to Book Your Trip</h2>
+        <p class="text-muted mb-5">Simple steps to start your Bali adventure with us</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">1</div>
+                    <h5 class="fw-bold">Fill the Form</h5>
+                    <p class="text-muted small">Select your service and trip details in the form below.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">2</div>
+                    <h5 class="fw-bold">Price & Confirmation</h5>
+                    <p class="text-muted small">Our driver will contact you via WhatsApp to confirm the price and availability.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">3</div>
+                    <h5 class="fw-bold">Enjoy Bali!</h5>
+                    <p class="text-muted small">Once agreed, your driver is ready. Pay directly to the driver after the service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section id="booking" class="py-5 bg-light">
     <div class="container py-4">
         <div class="row align-items-center bg-white rounded-5 shadow-lg overflow-hidden border-0">
             <div class="col-lg-6 d-none d-lg-block p-0">
-                <img src="assets/image/bali.webp" class="img-fluid h-100" style="object-fit: cover; min-height: 700px;" alt="Travel to Bali with Twins Transport">
+                <img src="assets/image/bali.webp" class="img-fluid h-100" style="object-fit: cover; min-height: 850px;" alt="Travel to Bali with Twins Transport">
             </div>
             <div class="col-lg-6 p-5">
                 <h2 class="fw-800 mb-4 text-dark">Book Your Bali Adventure</h2>
@@ -201,36 +232,54 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <input type="email" class="form-control" id="email" placeholder="Email">
-                                <label>Email Address (Optional)</label>
+                                <input type="number" class="form-control" id="passengers" placeholder="Passengers" min="1" required>
+                                <label>Number of Passengers</label>
                             </div>
                         </div>
                     </div>
 
                     <div class="row g-2">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="form-floating mb-3">
-                                <select class="form-select" id="service">
-                                    <option selected>Airport Transfer</option>
-                                    <option>Full Day Tour (10H)</option>
-                                    <option>Half Day Tour (6H)</option>
-                                    <option>Custom Tour</option>
+                                <select class="form-select" id="service" required>
+                                    <option value="" selected disabled>Select our service...</option>
+                                    
+                                    <option value="Airport Transfer">Airport Transfer</option>
+                                    <option value="Full Day Tour (10H)">Full Day Tour (10H)</option>
+                                    <option value="Half Day Tour (6H)">Half Day Tour (6H)</option>
+                                    <option value="Custom Tour">Custom Tour / Long Stay</option>
                                 </select>
                                 <label>Service Type</label>
                             </div>
                         </div>
-                        <div class="col-md-3">
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md" id="startDateCol">
                             <div class="form-floating mb-3">
-                                <input type="date" class="form-control" id="date" required>
-                                <label>Date</label>
+                                <input type="date" class="form-control" id="date_start" required>
+                                <label id="labelDateStart">Date</label>
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        
+                        <div class="col-md" id="endDateContainer" style="display: none;">
+                            <div class="form-floating mb-3">
+                                <input type="date" class="form-control" id="date_end">
+                                <label>End Date</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md">
                             <div class="form-floating mb-3">
                                 <input type="time" class="form-control" id="pickup_time" required>
-                                <label>Time</label>
+                                <label>Pickup Time</label>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" placeholder="Email">
+                        <label>Email Address (Optional)</label>
                     </div>
 
                     <div class="form-floating mb-4">
@@ -242,6 +291,10 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
                         <i class="fab fa-whatsapp me-2"></i> Book via WhatsApp
                     </button>
                 </form>
+                <p class="text-center text-muted small mt-3">
+                    <i class="fas fa-info-circle me-1"></i> 
+                    No payment required now. Our driver will calculate the best price for your route and confirm availability via WhatsApp.
+                </p>
             </div>
         </div>
     </div>
@@ -251,11 +304,24 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
     <div class="container">
         <h2 class="h3 fw-800 text-primary mb-3">TWINS TRANSPORT BALI</h2>
         <p class="text-secondary small mb-4">Your Most Reliable Private Transportation Partner in Bali.</p>
+        
         <div class="d-flex justify-content-center gap-4 mb-4 fs-4">
-            <a href="#" class="text-primary"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="text-primary"><i class="fab fa-facebook"></i></a>
-            <a href="#" class="text-primary"><i class="fab fa-tripadvisor"></i></a>
+            <a href="https://wa.me/<?php echo $wa_number; ?>" class="text-primary" target="_blank" title="Contact us on WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="text-primary" title="Find us on TripAdvisor">
+                <i class="fab fa-tripadvisor"></i>
+            </a>
+            <a href="#" class="text-primary" title="Visit our location">
+                <i class="fas fa-map-marker-alt"></i>
+            </a>
         </div>
+
+        <div class="mb-4">
+            <p class="small text-secondary mb-1"><i class="fas fa-envelope me-2"></i> info@twinstrans.com</p>
+            <p class="small text-secondary"><i class="fas fa-phone me-2"></i> +<?php echo $wa_number; ?></p>
+        </div>
+
         <hr class="border-secondary opacity-25">
         <p class="small text-secondary mb-0">&copy; <?php echo date("Y"); ?> Twins Transport Bali. All Rights Reserved.</p>
     </div>
@@ -276,5 +342,9 @@ $site_url = "https://twins-transport.com"; // Sesuaikan jika sudah ada domain
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/index.js"></script>
+<a href="#booking" 
+   style="position:fixed; width:60px; height:60px; bottom:40px; right:40px; background-color:#25d366; color:#FFF; border-radius:50px; text-align:center; font-size:30px; box-shadow: 2px 2px 3px #999; z-index:1000;">
+   <i class="fab fa-whatsapp" style="margin-top:16px;"></i>
+</a>
 </body>
 </html>
